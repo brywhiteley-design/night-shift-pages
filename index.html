@@ -1,27 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Night Shift: Storm Rescue · Northern Watch Games</title>
+  <title>Night Shift: Storm Rescue | Northern Watch Games</title>
+  <meta name="description" content="Command 4x4 Scout, Heavy Recovery Lorry, Inshore Lifeboat RIB and Coastal SAR Helicopter crews across 10 escalating British storm nights. Zero ads, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Night Shift: Storm Rescue | British Coastal Rescue Strategy">
+  <meta property="og:description" content="Two violent North Sea storms. Ten handcrafted nights. One coastal rescue control desk designed for one-handed portrait play on iPhone, iPad and Android.">
+  <meta property="og:url" content="https://brywhiteley-design.github.io/night-shift-pages/">
+  <meta property="og:image" content="https://brywhiteley-design.github.io/night-shift-pages/assets/01_hero_storm_rescue.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Night Shift: Storm Rescue">
+  <meta name="twitter:description" content="British coastal storm-rescue tactics for iPhone, iPad and Android. Play Night 1 free with zero ads.">
+  <meta name="twitter:image" content="https://brywhiteley-design.github.io/night-shift-pages/assets/01_hero_storm_rescue.png">
+  <link rel="icon" type="image/png" href="./assets/app_icon_512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Night Shift: Storm Rescue",
+    "author": {
+      "@type": "Organization",
+      "name": "Northern Watch Games",
+      "url": "https://brywhiteley-design.github.io/night-shift-pages/",
+      "email": "brywhiteley+games@gmail.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Northern Watch Games"
+    },
+    "genre": ["Strategy", "Simulation", "Tactical Rescue"],
+    "gamePlatform": ["iOS", "iPadOS", "Android"],
+    "inLanguage": ["en-GB", "fr-FR", "de-DE", "es-ES", "it", "ja", "ko", "zh-Hans"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "iOS 17.0+, Android 10+",
+    "image": "https://brywhiteley-design.github.io/night-shift-pages/assets/01_hero_storm_rescue.png",
+    "description": "A British coastal storm-rescue strategy game set in Oakhaven Estuary. Command four specialist emergency crews across 10 escalating storm nights before 06:00 AM sunrise."
+  }
+  </script>
   <style>
-    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#07151f;color:#e3f3ee;max-width:760px;margin:0 auto;padding:36px 20px;line-height:1.65}
-    h1,h2{color:#79f0e2} .card{background:#0d232f;border:1px solid #35676e;border-radius:12px;padding:18px 22px;margin:18px 0}
-    a{color:#d8f794} .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+    :root{
+      --bg:#06131c; --panel:#0c222e; --panel2:#102b3a; --border:#2b5d66;
+      --ink:#e6f5f0; --muted:#9bc2be; --teal:#79f0e2; --lime:#d8f794; --amber:#ffd86b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#103344 0%,var(--bg) 62%);color:var(--ink);line-height:1.6}
+    a{color:var(--lime);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1040px;margin:0 auto;padding:24px 20px 56px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(121,240,226,.16);flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.04em;color:var(--teal);text-transform:uppercase;font-size:13px}
+    .brand img{width:34px;height:34px;border-radius:8px;border:1px solid var(--border)}
+    .nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:34px 0 26px}
+    .kicker{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(121,240,226,.12);border:1px solid rgba(121,240,226,.35);color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    h1{font-size:clamp(30px,4.8vw,46px);line-height:1.1;margin:12px 0 14px;color:#f3fbf8}
+    .lead{font-size:17px;color:#cde4df;margin:0 0 20px}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+    .pill{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--border);background:var(--panel2);color:var(--ink)}
+    .btn-primary{background:var(--lime);color:#0b1f16;border-color:#f3ffc8}
+    .hero-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .hero-card img{width:100%;max-width:290px;border-radius:14px;border:2px solid rgba(121,240,226,.35);display:block;margin:0 auto}
+    .hero-cap{font-size:12px;color:var(--muted);margin-top:10px}
+    h2{font-size:24px;color:var(--teal);margin:38px 0 14px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .shot{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .shot img{width:100%;height:auto;display:block}
+    .shot-meta{padding:10px 12px;font-size:13px;color:var(--muted)}
+    .shot-meta strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+    .crews{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+    .card h3{margin:0 0 6px;font-size:16px;color:var(--lime)}
+    .card p{margin:0;font-size:14px;color:#cde4df}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    ul{margin:8px 0 0;padding-left:20px;color:#cde4df;font-size:14px}
+    li{margin-bottom:6px}
+    footer{margin-top:46px;padding-top:20px;border-top:1px solid rgba(121,240,226,.16);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+    @media (max-width:860px){.hero,.split,.crews{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.grid-4{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <h1>Night Shift: Storm Rescue</h1>
-  <p>A British coastal storm-rescue strategy game by <strong>Northern Watch Games</strong>. Dispatch Scout 4x4s, Heavy Recovery Lorries, Inshore Lifeboat RIBs and Coastal SAR Helicopters across 10 escalating nights before 06:00 AM.</p>
-  <div class="card">
-    <strong>Fair Premium Model:</strong> Play Night 1 completely free with zero ads, zero energy timers and zero tracking. Unlock all 10 campaign nights, Endless Storm, Daily Storm and Storm Mutators with a single one-time purchase. Native iOS and Android editions collect zero personal data and play 100% offline.
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/app_icon_512.png" alt="Night Shift: Storm Rescue icon" width="34" height="34">
+        <span>Northern Watch Games &middot; United Kingdom</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#crews">Rescue Fleet</a>
+        <a href="./support.html">Support &amp; FAQ</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="kicker">British Coastal Rescue Strategy</span>
+        <h1>Night Shift: Storm Rescue</h1>
+        <p class="lead">Two violent North Sea storms. Ten handcrafted nights. One coastal control desk built for fast one-handed portrait play on iPhone, iPad and Android.</p>
+        <div class="pills">
+          <span class="pill">Night 1 Free Forever</span>
+          <span class="pill">Zero Ads &amp; Zero Timers</span>
+          <span class="pill">100% Offline Play</span>
+          <span class="pill">8 Built-In Languages</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./support.html">Player Support &amp; FAQ</a>
+          <a class="btn" href="./privacy.html">Zero-Data Privacy Pledge</a>
+          <a class="btn" href="mailto:brywhiteley+games@gmail.com">Press &amp; Studio Contact</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="./assets/02_land_sea_air.png" alt="Night Shift: Storm Rescue live gameplay showing land, sea and air crews in action">
+        <div class="hero-cap">Real in-engine gameplay on Oakhaven Estuary</div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Live Gameplay Gallery</h2>
+      <div class="grid-4">
+        <figure class="shot" style="margin:0">
+          <img src="./assets/01_hero_storm_rescue.png" alt="Night 1 tidal surge rescue dispatch" loading="lazy">
+          <figcaption class="shot-meta"><strong>Night 1: Storm Kestrel</strong>Guided first watch across flooded bridges and rising tides.</figcaption>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <img src="./assets/02_land_sea_air.png" alt="All four specialist rescue crews deployed across land, sea and air" loading="lazy">
+          <figcaption class="shot-meta"><strong>Land, Sea &amp; Air Command</strong>Coordinate all four crews simultaneously under pressure.</figcaption>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <img src="./assets/03_act2_storm_boreas.png" alt="Act II Storm Boreas refinery fire plume emergency" loading="lazy">
+          <figcaption class="shot-meta"><strong>Act II: Storm Boreas</strong>Battle black ice, sea fog, blackouts and refinery plumes.</figcaption>
+        </figure>
+        <figure class="shot" style="margin:0">
+          <img src="./assets/04_king_tide_finale.png" alt="Night 10 King Tide climax with branching VHF radio dilemmas" loading="lazy">
+          <figcaption class="shot-meta"><strong>Night 10: King Tide</strong>Make split-second VHF calls shaping 3 branching endings.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="crews">
+      <h2>Four Specialist Emergency Crews</h2>
+      <div class="crews">
+        <div class="card">
+          <h3>Scout 4x4 (Mara)</h3>
+          <p>Rapid-response 3-seat 4x4 built for narrow stone bridges, coastal lanes and verifying blind emergency calls before the tide cuts off escape routes.</p>
+        </div>
+        <div class="card">
+          <h3>Heavy Recovery Lorry (Cal)</h3>
+          <p>4-seat heavy winch rig that clears fallen lorries and landslide roadblocks, opening vital corridors for the entire town before dawn.</p>
+        </div>
+        <div class="card">
+          <h3>Inshore Lifeboat RIB (Sam)</h3>
+          <p>High-speed coastal rescue craft cutting directly across flooded tidal estuaries and harbour moorings where road vehicles cannot pass.</p>
+        </div>
+        <div class="card">
+          <h3>Coastal SAR Helicopter (Capt. Owen)</h3>
+          <p>All-weather search and rescue helicopter Kestrel-1 flying direct point-to-point over washed-out bridges, cliff ledges and isolated rooftop calls.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="card">
+        <h3>Full 10-Night Edition (Single Fair Purchase)</h3>
+        <ul>
+          <li>Play Night 1 completely free forever with zero ads or interruptions.</li>
+          <li>Unlock all 10 campaign nights across Act I (Storm Kestrel) and Act II (Storm Boreas).</li>
+          <li>Includes 11 VHF radio dilemmas with 3 branching endings, 24 British voice lines and an adaptive cello storm score.</li>
+          <li>Daily Storm deterministic seeds, 6 Roguelite Storm Mutators, Endless Mode and Friend Challenge Codes.</li>
+          <li>Available in English, Français, Deutsch, Español, Italiano, 日本語, 한국어 and 简体中文.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Built for Privacy &amp; Offline Play</h3>
+        <ul>
+          <li>Native iOS, iPadOS and Android editions collect zero personal data, zero analytics and zero tracking identifiers.</li>
+          <li>No account registration, no energy timers and no internet connection required once installed.</li>
+          <li>Includes instant Restore Previous Purchase support in both the Unlock screen and Options menu.</li>
+          <li>Need help or spotted an issue? Visit <a href="./support.html">Player Support &amp; FAQ</a> or read our <a href="./privacy.html">Privacy Policy</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Northern Watch Games (United Kingdom)</span>
+      <span><a href="./support.html">Support</a> &middot; <a href="./privacy.html">Privacy Policy</a> &middot; <a href="mailto:brywhiteley+games@gmail.com">brywhiteley+games@gmail.com</a></span>
+    </footer>
   </div>
-  <h2>Official Links</h2>
-  <div class="links">
-    <a href="./support.html">Player Support &amp; FAQ</a>
-    <a href="./privacy.html">Privacy Policy</a>
-    <a href="mailto:brywhiteley+games@gmail.com">Email Northern Watch Games</a>
-  </div>
-  <p style="color:#9cc0bc;font-size:13px;margin-top:32px">&copy; 2026 Northern Watch Games</p>
 </body>
 </html>
